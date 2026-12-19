@@ -1,7 +1,7 @@
 // Service worker: guarda la app para usarla sin conexión.
 // Si cambias cualquier archivo de la app, sube el número de CACHE_NOMBRE
 // para que los celulares descarguen la versión nueva.
-const CACHE_NOMBRE = 'viajes-v2';
+const CACHE_NOMBRE = 'viajes-v3';
 
 const ARCHIVOS = [
   './',
@@ -13,6 +13,19 @@ const ARCHIVOS = [
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './fotos/asakusa-kaminarimon.jpg',
+  './fotos/comida-kaiseki.jpg',
+  './fotos/hakone-lago-ashi.jpg',
+  './fotos/kioto-ceremonia-te.jpg',
+  './fotos/kioto-fushimi-inari.jpg',
+  './fotos/kioto-kiyomizu.jpg',
+  './fotos/kioto-ryokan.jpg',
+  './fotos/meiji-otono.jpg',
+  './fotos/nara-parque.jpg',
+  './fotos/osaka-castillo.jpg',
+  './fotos/osaka-dotonbori.jpg',
+  './fotos/shinkansen-tokio.jpg',
+  './fotos/tokio-shibuya.jpg',
 ];
 
 self.addEventListener('install', evento => {

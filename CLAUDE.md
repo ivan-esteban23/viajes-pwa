@@ -27,8 +27,10 @@ Fuera de alcance en la versión 1: cuentas, sincronización, compartir con otras
 
 - Viaje: id, nombre, destino, fecha_inicio, fecha_fin, notas, creado_en.
 - Día: id, viaje_id, fecha, título.
-- Actividad: id, dia_id, hora, título, lugar, nota, enlace.
+- Actividad: id, dia_id, hora, título, lugar, nota, enlace. Campos opcionales: tipo (hotel, ryokan, restaurante, tour, transporte, otro), nivel ($, $$, $$$, referencial) y foto (ruta en `fotos/`).
+- Viaje: además admite el campo opcional foto (ruta en `fotos/`).
 - Almacenamiento: IndexedDB, con los almacenes `viajes`, `dias` y `actividades`, y los índices `viaje_id` y `dia_id`.
+- Viaje demo: `demo/japon-demo.json` (ficticio), se carga desde el menú Respaldo.
 - Formato del respaldo JSON: `{ "version": 1, "viajes": [], "dias": [], "actividades": [] }`.
 
 ## Stack y estructura

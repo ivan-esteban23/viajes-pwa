@@ -39,6 +39,34 @@ function colorDe(id) {
   return PALETA[h % PALETA.length];
 }
 
+
+// Tipos de actividad y niveles de precio (referenciales)
+const TIPOS = {
+  hotel: 'Hotel', ryokan: 'Ryokan', restaurante: 'Restaurante',
+  tour: 'Tour', transporte: 'Transporte', otro: 'Visita',
+};
+const NIVELES = { '$': 'Económico', '$$': 'Medio', '$$$': 'Alto' };
+const hoyISO = () => new Date().toISOString().slice(0, 10);
+
+const ICONOS = {
+  pin: '<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  cal: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+  reloj: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
+  precio: '<svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg>',
+};
+const dato = (icono, texto) => texto ? `<p class="dato">${ICONOS[icono]}<span>${esc(texto)}</span></p>` : '';
+
+// Miniatura con foto (si existe) y degradado de respaldo
+function miniatura(foto, id, letra) {
+  const c = colorDe(id);
+  return `<div class="miniatura" style="background:linear-gradient(135deg, ${c}, ${c}99)">
+    ${esc(letra)}${foto ? `<img src="${esc(foto)}" alt="" loading="lazy">` : ''}</div>`;
+}
+// Si una foto no carga, se muestra el degradado
+document.addEventListener('error', e => {
+  if (e.target.tagName === 'IMG') e.target.remove();
+}, true);
+
 function avisar(mensaje) {
   aviso.textContent = mensaje;
   aviso.hidden = false;
@@ -58,6 +86,7 @@ function campo(nombre, etiqueta, valor, opciones = {}) {
 // Estructura común de cada pantalla
 function pagina({ titulo: t, volver = null, nuevo = null, html, enCargar = null }) {
   titulo.textContent = t;
+  document.getElementById('nav-viajes').classList.toggle('activo', !volver);
   btnVolver.hidden = !volver;
   btnVolver.onclick = () => { if (volver) location.hash = volver; };
   btnFab.hidden = !nuevo;
@@ -88,31 +117,50 @@ async function vistaLista() {
     const n = conteoDias[v.id] || 0;
     return `
       <a class="card" href="#/viaje/${esc(v.id)}">
-        <div class="thumb" style="background:${colorDe(v.id)}">${esc((v.destino || v.nombre || '?').charAt(0).toUpperCase())}</div>
+        ${miniatura(v.foto, v.id, (v.destino || v.nombre || '?').charAt(0).toUpperCase())}
         <div class="card-body">
           <h2>${esc(v.nombre)}</h2>
-          <p class="meta">${esc(v.destino)}</p>
-          <p class="meta">${fmtFecha(v.fecha_inicio)} – ${fmtFecha(v.fecha_fin)}</p>
-          <span class="chip">${n} ${n === 1 ? 'día' : 'días'}</span>
+          ${dato('pin', v.destino)}
+          ${dato('cal', `${fmtFecha(v.fecha_inicio)} – ${fmtFecha(v.fecha_fin)}`)}
         </div>
+        <div class="lado"><span class="etiqueta">${n} ${n === 1 ? 'día' : 'días'}</span></div>
       </a>`;
   };
 
   pagina({
-    titulo: 'Mis viajes',
+    titulo: 'Viajes',
     nuevo: '#/viaje/nuevo',
     html: `
+      <div class="resumen">
+        <div class="sello">V</div>
+        <div>
+          <h2>Tus ${viajes.length} <em>${viajes.length === 1 ? 'viaje' : 'viajes'}</em></h2>
+          <p>Ordenados por fecha de inicio</p>
+        </div>
+      </div>
       <div class="buscador">
         <input id="buscar" type="search" placeholder="Buscar por nombre o destino" aria-label="Buscar viajes">
+      </div>
+      <div class="filtros" id="filtros">
+        <button type="button" class="pildora activa" data-f="todos">Todos</button>
+        <button type="button" class="pildora" data-f="proximos">Próximos</button>
+        <button type="button" class="pildora" data-f="pasados">Pasados</button>
       </div>
       <section id="lista" class="lista"></section>`,
     enCargar: root => {
       const lista = root.querySelector('#lista');
-      const pintar = (filtro = '') => {
-        const f = sinTildes(filtro);
-        const visibles = viajes.filter(v => sinTildes(`${v.nombre} ${v.destino}`).includes(f));
+      let filtro = 'todos';
+      let texto = '';
+      const pintar = () => {
+        const f = sinTildes(texto);
+        const hoy = hoyISO();
+        const visibles = viajes.filter(v =>
+          sinTildes(`${v.nombre} ${v.destino}`).includes(f)
+          && (filtro === 'todos'
+            || (filtro === 'proximos' && v.fecha_fin >= hoy)
+            || (filtro === 'pasados' && v.fecha_fin < hoy)));
         if (viajes.length === 0) {
-          lista.innerHTML = '<p class="vacio">Todavía no tienes viajes. Toca + para crear el primero.</p>';
+          lista.innerHTML = '<p class="vacio">Todavía no tienes viajes. Toca + para crear el primero, o carga el viaje demo desde Respaldo.</p>';
         } else if (visibles.length === 0) {
           lista.innerHTML = '<p class="vacio">Ningún viaje coincide con la búsqueda.</p>';
         } else {
@@ -120,10 +168,21 @@ async function vistaLista() {
         }
       };
       pintar();
-      root.querySelector('#buscar').addEventListener('input', e => pintar(e.target.value));
+      root.querySelector('#buscar').addEventListener('input', e => { texto = e.target.value; pintar(); });
+      root.querySelector('#filtros').addEventListener('click', e => {
+        const b = e.target.closest('[data-f]');
+        if (!b) return;
+        filtro = b.dataset.f;
+        root.querySelectorAll('.pildora').forEach(x => x.classList.toggle('activa', x === b));
+        pintar();
+      });
     },
   });
 }
+
+const msDia = 86400000;
+const numeroDeDia = (inicio, fecha) =>
+  Math.round((Date.parse(fecha) - Date.parse(inicio)) / msDia) + 1;
 
 async function vistaViaje(id) {
   const v = await obtener('viajes', id);
@@ -132,31 +191,37 @@ async function vistaViaje(id) {
   const dias = (await listarPorIndice('dias', 'viaje_id', id))
     .sort((a, b) => a.fecha.localeCompare(b.fecha));
 
+  let totalActs = 0;
   const bloques = await Promise.all(dias.map(async d => {
     const acts = (await listarPorIndice('actividades', 'dia_id', d.id))
       .sort((a, b) => (a.hora || '').localeCompare(b.hora || '') || a.titulo.localeCompare(b.titulo));
+    totalActs += acts.length;
     const items = acts.length
       ? acts.map(a => `
-        <li>
-          <a href="#/actividad/${esc(a.id)}/editar">
-            <span class="hora">${esc(a.hora || '--:--')}</span>
-            <div>
-              <strong>${esc(a.titulo)}</strong>
-              ${a.lugar ? `<small>${esc(a.lugar)}</small>` : ''}
-              ${a.nota ? `<small>${esc(a.nota)}</small>` : ''}
-              ${enlaceSeguro(a.enlace) ? `<small><a href="${esc(a.enlace)}" target="_blank" rel="noopener">Ver reserva</a></small>` : ''}
+        <div class="act">
+          <a class="act-principal" href="#/actividad/${esc(a.id)}/editar">
+            ${miniatura(a.foto, a.id, (TIPOS[a.tipo] || 'Visita').charAt(0))}
+            <div class="act-cuerpo">
+              <h4>${esc(a.titulo)}</h4>
+              ${dato('reloj', a.hora)}
+              ${dato('pin', a.lugar)}
+              ${dato('precio', a.nivel ? `${a.nivel} · ${NIVELES[a.nivel] || ''}` : '')}
+              ${a.nota ? `<p class="dato"><span>${esc(a.nota)}</span></p>` : ''}
             </div>
+            <div class="lado"><span class="etiqueta ${a.tipo ? '' : 'suave'}">${esc(TIPOS[a.tipo] || 'Visita')}</span></div>
           </a>
-        </li>`).join('')
-      : '<li class="vacio">Sin actividades</li>';
+          ${enlaceSeguro(a.enlace) ? `<p class="act-reserva"><a href="${esc(a.enlace)}" target="_blank" rel="noopener">Ver opciones y reservar</a></p>` : ''}
+        </div>`).join('')
+      : '<p class="vacio">Sin actividades</p>';
 
     return `
       <section class="dia">
         <header>
-          <h3>${fmtFecha(d.fecha)}${d.titulo ? ' · ' + esc(d.titulo) : ''}</h3>
+          <h3>Día ${numeroDeDia(v.fecha_inicio, d.fecha)}${d.titulo ? ' · ' + esc(d.titulo) : ''}
+            <small>${fmtFecha(d.fecha)}</small></h3>
           <a class="link" href="#/dia/${esc(d.id)}/editar">Editar día</a>
         </header>
-        <ul class="actividades">${items}</ul>
+        ${items}
         <a class="btn chico" href="#/dia/${esc(d.id)}/actividad/nuevo">+ Actividad</a>
       </section>`;
   }));
@@ -166,10 +231,15 @@ async function vistaViaje(id) {
     volver: '#/',
     html: `
       <article>
-        <div class="cabecera-viaje" style="background:${colorDe(v.id)}">
+        <div class="hero" style="background:linear-gradient(160deg, ${colorDe(v.id)}, #25324a)">
+          ${v.foto ? `<img src="${esc(v.foto)}" alt="">` : ''}
           <p>${esc(v.destino)}</p>
           <h2>${esc(v.nombre)}</h2>
-          <p>${fmtFecha(v.fecha_inicio)} – ${fmtFecha(v.fecha_fin)} · ${dias.length} ${dias.length === 1 ? 'día' : 'días'}</p>
+          <p>${fmtFecha(v.fecha_inicio)} – ${fmtFecha(v.fecha_fin)}</p>
+          <div class="etiquetas">
+            <span class="etiqueta">${dias.length} ${dias.length === 1 ? 'día' : 'días'}</span>
+            <span class="etiqueta">${totalActs} ${totalActs === 1 ? 'actividad' : 'actividades'}</span>
+          </div>
         </div>
         ${v.notas ? `<p class="notas">${esc(v.notas)}</p>` : ''}
         <div class="acciones">
@@ -268,6 +338,7 @@ async function formDia(viajeId, diaId) {
           return;
         }
         await guardar('dias', {
+          ...(d || {}),
           id: d?.id || uuid(),
           viaje_id: viajeId,
           fecha: datos.fecha,
@@ -308,6 +379,19 @@ async function formActividad(diaId, actId) {
           ${campo('hora', 'Hora', a?.hora || '', { tipo: 'time' })}
           ${campo('titulo', 'Actividad', a?.titulo || '', { requerido: true, placeholder: 'Visita al templo' })}
         </div>
+        <div class="fila">
+          <label>Tipo
+            <select name="tipo">${Object.entries(TIPOS).map(([k, n]) =>
+              `<option value="${k}" ${(a?.tipo || 'otro') === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
+          </label>
+          <label>Nivel de precio
+            <select name="nivel">
+              <option value="">Sin indicar</option>
+              ${Object.entries(NIVELES).map(([k, n]) =>
+                `<option value="${k}" ${a?.nivel === k ? 'selected' : ''}>${k} · ${n}</option>`).join('')}
+            </select>
+          </label>
+        </div>
         ${campo('lugar', 'Lugar', a?.lugar || '', { placeholder: 'Asakusa, Tokio' })}
         <label>Nota
           <textarea name="nota" rows="3">${esc(a?.nota || '')}</textarea>
@@ -326,6 +410,9 @@ async function formActividad(diaId, actId) {
           return;
         }
         await guardar('actividades', {
+          ...(a || {}),
+          tipo: datos.tipo,
+          nivel: datos.nivel,
           id: a?.id || uuid(),
           dia_id: diaId,
           hora: datos.hora,
@@ -386,9 +473,24 @@ async function importar(archivo) {
   render();
 }
 
+async function cargarDemo() {
+  try {
+    const r = await fetch('demo/japon-demo.json');
+    const datos = await r.json();
+    await importarTodo(datos);
+    hoja.close();
+    avisar('Viaje demo cargado');
+    location.hash = `#/viaje/${datos.viajes[0].id}`;
+  } catch (err) {
+    console.error(err);
+    avisar('No se pudo cargar el viaje demo');
+  }
+}
+
 btnMenu.addEventListener('click', () => hoja.showModal());
 btnCerrarHoja.addEventListener('click', () => hoja.close());
 btnExportar.addEventListener('click', exportar);
+document.getElementById('cargar-demo').addEventListener('click', cargarDemo);
 btnImportar.addEventListener('click', () => archivoImportar.click());
 archivoImportar.addEventListener('change', e => {
   const archivo = e.target.files[0];

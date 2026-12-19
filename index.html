@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1f3b4d">
+  <meta name="theme-color" content="#faf6ee">
   <meta name="description" content="Guarda tus viajes, días y actividades.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Viajes">
@@ -16,19 +16,30 @@
 <body>
   <header class="topbar">
     <button id="back" class="icon-btn" aria-label="Volver" hidden>&#8592;</button>
-    <h1 id="title">Mis viajes</h1>
-    <button id="menu" class="icon-btn" aria-label="Respaldo">&#8943;</button>
+    <h1 id="title">Viajes</h1>
   </header>
 
   <main id="app" class="contenido"></main>
 
   <button id="fab" class="fab" aria-label="Nuevo viaje" hidden>+</button>
 
+  <nav class="nav" aria-label="Principal">
+    <a id="nav-viajes" href="#/" class="activo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4H4zM4 11h16v4H4zM4 17h16v2H4z"/></svg>
+      <span>Viajes</span>
+    </a>
+    <button id="menu" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4-4m4 4 4-4M5 17v3h14v-3"/></svg>
+      <span>Respaldo</span>
+    </button>
+  </nav>
+
   <dialog id="sheet" class="sheet">
     <h2>Respaldo</h2>
     <p>El respaldo incluye todos tus viajes, días y actividades.</p>
     <button id="exportar" class="btn primario ancho" type="button">Exportar respaldo</button>
     <button id="importar" class="btn ancho" type="button">Importar respaldo</button>
+    <button id="cargar-demo" class="btn ancho" type="button">Cargar viaje demo a Japón</button>
     <button id="cerrar-sheet" class="btn ancho" type="button">Cerrar</button>
   </dialog>
 

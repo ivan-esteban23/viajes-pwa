@@ -1,7 +1,7 @@
 // Service worker: guarda la app para usarla sin conexión.
 // Si cambias cualquier archivo de la app, sube el número de CACHE_NOMBRE
 // para que los celulares descarguen la versión nueva.
-const CACHE_NOMBRE = 'viajes-v1';
+const CACHE_NOMBRE = 'viajes-v2';
 
 const ARCHIVOS = [
   './',
@@ -9,6 +9,7 @@ const ARCHIVOS = [
   './styles.css',
   './app.js',
   './db.js',
+  './demo/japon-demo.json',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

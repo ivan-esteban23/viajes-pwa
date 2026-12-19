@@ -9,7 +9,7 @@
    "fecha_fin": "2027-04-16",
    "notas": "Viaje de demostración de 2 semanas, presupuesto medio. Los hoteles y ryokans son ejemplos por elegir. Los niveles $ son referenciales y los enlaces llevan a búsquedas en GetYourGuide y Klook.",
    "creado_en": "2026-12-19T00:00:00.000Z",
-   "foto": ""
+   "foto": "fotos/tokio-shibuya.jpg"
   }
  ],
  "dias": [
@@ -145,7 +145,7 @@
    "enlace": "https://www.getyourguide.com/s/?q=Asakusa+walking+tour",
    "tipo": "tour",
    "nivel": "$$",
-   "foto": ""
+   "foto": "fotos/asakusa-kaminarimon.jpg"
   },
   {
    "id": "82db63c3-51b4-5e4f-be78-1014a75bfc3d",
@@ -193,7 +193,7 @@
    "enlace": "",
    "tipo": "otro",
    "nivel": "$",
-   "foto": ""
+   "foto": "fotos/meiji-otono.jpg"
   },
   {
    "id": "5b85dc4a-4cfa-533c-9b94-832b3c563759",
@@ -205,7 +205,7 @@
    "enlace": "",
    "tipo": "restaurante",
    "nivel": "$",
-   "foto": ""
+   "foto": "fotos/tokio-shibuya.jpg"
   },
   {
    "id": "de831c00-05ac-5d80-be25-9c95376ddffc",
@@ -217,7 +217,7 @@
    "enlace": "https://www.klook.com/search/result/?query=Shibuya%20Sky%20ticket",
    "tipo": "tour",
    "nivel": "$$",
-   "foto": ""
+   "foto": "fotos/tokio-shibuya.jpg"
   },
   {
    "id": "13629799-eb30-5fd8-a393-797ae72defc1",
@@ -277,7 +277,7 @@
    "enlace": "https://www.getyourguide.com/s/?q=Hakone+day+trip+from+Tokyo",
    "tipo": "tour",
    "nivel": "$$$",
-   "foto": ""
+   "foto": "fotos/hakone-lago-ashi.jpg"
   },
   {
    "id": "94bb8da5-ca3b-57b7-bf24-c5a7f38992b3",
@@ -313,7 +313,7 @@
    "enlace": "https://www.klook.com/search/result/?query=Shinkansen%20Tokyo%20Osaka",
    "tipo": "transporte",
    "nivel": "$$$",
-   "foto": ""
+   "foto": "fotos/shinkansen-tokio.jpg"
   },
   {
    "id": "3dd67289-f2ea-5cb7-8021-0661992cd5b1",
@@ -337,7 +337,7 @@
    "enlace": "",
    "tipo": "otro",
    "nivel": "$",
-   "foto": ""
+   "foto": "fotos/osaka-castillo.jpg"
   },
   {
    "id": "7de02697-7f50-548c-9d45-75e2c15af26b",
@@ -349,7 +349,7 @@
    "enlace": "",
    "tipo": "restaurante",
    "nivel": "$",
-   "foto": ""
+   "foto": "fotos/osaka-dotonbori.jpg"
   },
   {
    "id": "d080461b-eba9-5c7c-ae0b-b59670dc4b6f",
@@ -385,7 +385,7 @@
    "enlace": "https://www.getyourguide.com/s/?q=Nara+day+trip+from+Osaka",
    "tipo": "tour",
    "nivel": "$$",
-   "foto": ""
+   "foto": "fotos/nara-parque.jpg"
   },
   {
    "id": "a38099cc-8955-5516-b805-06d799e93df4",
@@ -445,7 +445,7 @@
    "enlace": "",
    "tipo": "ryokan",
    "nivel": "$$$",
-   "foto": ""
+   "foto": "fotos/kioto-ryokan.jpg"
   },
   {
    "id": "96d67ce2-4ad1-5748-bcf2-cf0e3da20ca4",
@@ -457,7 +457,7 @@
    "enlace": "",
    "tipo": "restaurante",
    "nivel": "$$$",
-   "foto": ""
+   "foto": "fotos/comida-kaiseki.jpg"
   },
   {
    "id": "b8c18906-ef18-56f6-b617-06d06323fa1b",
@@ -469,7 +469,7 @@
    "enlace": "",
    "tipo": "otro",
    "nivel": "$",
-   "foto": ""
+   "foto": "fotos/kioto-kiyomizu.jpg"
   },
   {
    "id": "d610be15-cb11-5ba4-9204-4decd19acd6b",
@@ -493,7 +493,7 @@
    "enlace": "https://www.klook.com/search/result/?query=Kyoto%20tea%20ceremony",
    "tipo": "tour",
    "nivel": "$$",
-   "foto": ""
+   "foto": "fotos/kioto-ceremonia-te.jpg"
   },
   {
    "id": "a6f44db6-c1b7-5832-a254-d4d09a76604a",
@@ -517,7 +517,7 @@
    "enlace": "",
    "tipo": "otro",
    "nivel": "$",
-   "foto": ""
+   "foto": "fotos/kioto-fushimi-inari.jpg"
   },
   {
    "id": "930ebf06-407a-5884-a24d-9293a4b90218",

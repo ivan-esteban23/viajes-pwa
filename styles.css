@@ -1,0 +1,275 @@
+:root {
+  --fondo: #f6f3ee;
+  --tarjeta: #ffffff;
+  --texto: #1d2a33;
+  --texto-suave: #6b7780;
+  --primario: #1f3b4d;
+  --acento: #e76f51;
+  --borde: #e4ded4;
+  --peligro: #b3261e;
+  --radio: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] { display: none !important; }
+
+/* Barra superior */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: calc(env(safe-area-inset-top) + 8px) 12px 8px;
+  background: var(--primario);
+  color: #fff;
+}
+.topbar h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.icon-btn:active { background: rgba(255, 255, 255, 0.15); }
+
+.contenido {
+  padding: 16px 16px calc(96px + env(safe-area-inset-bottom));
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Botón flotante */
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  width: 60px;
+  height: 60px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--acento);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+/* Buscador */
+.buscador input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--tarjeta);
+  font: inherit;
+  margin-bottom: 16px;
+}
+
+/* Lista de viajes (tarjetas) */
+.lista { display: grid; gap: 12px; }
+
+.card {
+  display: flex;
+  gap: 14px;
+  padding: 12px;
+  background: var(--tarjeta);
+  border-radius: var(--radio);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.card:active { transform: scale(0.99); }
+
+.thumb {
+  flex: 0 0 72px;
+  height: 72px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.card-body { min-width: 0; }
+.card-body h2 {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta { margin: 2px 0; color: var(--texto-suave); font-size: 0.9rem; }
+
+.chip {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #efe9df;
+  font-size: 0.8rem;
+}
+
+/* Detalle del viaje */
+.cabecera-viaje {
+  padding: 20px;
+  border-radius: var(--radio);
+  color: #fff;
+  margin-bottom: 12px;
+}
+.cabecera-viaje h2 { margin: 4px 0; font-size: 1.5rem; }
+.cabecera-viaje p { margin: 0; opacity: 0.95; }
+
+.notas {
+  background: var(--tarjeta);
+  padding: 12px 14px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+
+.dia {
+  background: var(--tarjeta);
+  border-radius: var(--radio);
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.dia header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.dia h3 { margin: 0; font-size: 1rem; }
+
+.actividades { list-style: none; padding: 0; margin: 0 0 10px; }
+.actividades li { border-top: 1px solid var(--borde); }
+.actividades li:first-child { border-top: 0; }
+.actividades a {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: none;
+}
+.actividades strong { display: block; }
+.actividades small { display: block; color: var(--texto-suave); }
+.actividades .hora {
+  flex: 0 0 52px;
+  font-weight: 600;
+  color: var(--acento);
+}
+.vacio { color: var(--texto-suave); font-style: italic; }
+
+/* Botones */
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--tarjeta);
+  color: var(--texto);
+  font: inherit;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+.btn.primario { background: var(--primario); border-color: var(--primario); color: #fff; }
+.btn.peligro { color: var(--peligro); }
+.btn.chico { padding: 6px 12px; font-size: 0.9rem; }
+.btn.ancho { display: block; width: 100%; margin-top: 10px; }
+.link { color: var(--primario); font-size: 0.9rem; }
+
+/* Formularios */
+.formulario label {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+.formulario input,
+.formulario textarea,
+.formulario select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--tarjeta);
+  font: inherit;
+  color: var(--texto);
+}
+.formulario .fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.formulario .botones { display: flex; gap: 8px; margin-top: 8px; }
+.formulario .botones .btn { flex: 1; }
+
+/* Respaldo (dialog) */
+.sheet {
+  width: min(92vw, 380px);
+  border: 0;
+  border-radius: var(--radio);
+  padding: 20px;
+  background: var(--tarjeta);
+  color: var(--texto);
+}
+.sheet::backdrop { background: rgba(0, 0, 0, 0.35); }
+.sheet h2 { margin: 0 0 6px; }
+.sheet p { color: var(--texto-suave); margin: 0 0 8px; }
+
+/* Aviso */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: 90vw;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--primario);
+  color: #fff;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 20;
+}

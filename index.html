@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3b4d">
+  <meta name="description" content="Guarda tus viajes, días y actividades.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Viajes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Mis viajes</title>
+</head>
+<body>
+  <header class="topbar">
+    <button id="back" class="icon-btn" aria-label="Volver" hidden>&#8592;</button>
+    <h1 id="title">Mis viajes</h1>
+    <button id="menu" class="icon-btn" aria-label="Respaldo">&#8943;</button>
+  </header>
+
+  <main id="app" class="contenido"></main>
+
+  <button id="fab" class="fab" aria-label="Nuevo viaje" hidden>+</button>
+
+  <dialog id="sheet" class="sheet">
+    <h2>Respaldo</h2>
+    <p>El respaldo incluye todos tus viajes, días y actividades.</p>
+    <button id="exportar" class="btn primario ancho" type="button">Exportar respaldo</button>
+    <button id="importar" class="btn ancho" type="button">Importar respaldo</button>
+    <button id="cerrar-sheet" class="btn ancho" type="button">Cerrar</button>
+  </dialog>
+
+  <input id="archivo-importar" type="file" accept="application/json,.json" hidden>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+// Service worker: guarda la app para usarla sin conexión.
+// Si cambias cualquier archivo de la app, sube el número de CACHE_NOMBRE
+// para que los celulares descarguen la versión nueva.
+const CACHE_NOMBRE = 'viajes-v1';
+
+const ARCHIVOS = [
+  './',
+  './index.html',
+  './styles.css',
+  './app.js',
+  './db.js',
+  './manifest.webmanifest',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+];
+
+self.addEventListener('install', evento => {
+  evento.waitUntil(
+    caches.open(CACHE_NOMBRE)
+      .then(cache => cache.addAll(ARCHIVOS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', evento => {
+  evento.waitUntil(
+    caches.keys()
+      .then(nombres => Promise.all(
+        nombres.filter(n => n !== CACHE_NOMBRE).map(n => caches.delete(n))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', evento => {
+  if (evento.request.method !== 'GET') return;
+
+  evento.respondWith(
+    caches.match(evento.request, { ignoreSearch: true }).then(enCache => {
+      if (enCache) return enCache;
+
+      return fetch(evento.request).then(respuesta => {
+        const mismoOrigen = new URL(evento.request.url).origin === self.location.origin;
+        if (respuesta.ok && mismoOrigen) {
+          const copia = respuesta.clone();
+          caches.open(CACHE_NOMBRE).then(cache => cache.put(evento.request, copia));
+        }
+        return respuesta;
+      }).catch(() => caches.match('./index.html'));
+    })
+  );
+});

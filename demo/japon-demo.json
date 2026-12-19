@@ -1,0 +1,607 @@
+{
+ "version": 1,
+ "viajes": [
+  {
+   "id": "a5a83c94-0a09-517c-a350-aeb97df5e2ad",
+   "nombre": "Japón (demo)",
+   "destino": "Tokio, Osaka, Kioto",
+   "fecha_inicio": "2027-04-03",
+   "fecha_fin": "2027-04-16",
+   "notas": "Viaje de demostración de 2 semanas, presupuesto medio. Los hoteles y ryokans son ejemplos por elegir. Los niveles $ son referenciales y los enlaces llevan a búsquedas en GetYourGuide y Klook.",
+   "creado_en": "2026-12-19T00:00:00.000Z",
+   "foto": ""
+  }
+ ],
+ "dias": [
+  {
+   "id": "33ab0a47-0136-5bf7-b359-29d4c3223f63",
+   "viaje_id": "a5a83c94-0a09-517c-a350-aeb97df5e2ad",
+   "fecha": "2027-04-03",
+   "titulo": "Tokio · Llegada"
+  },
+  {
+   "id": "af0aa362-c96d-5f44-804e-e182af6b038e",
+   "viaje_id": "a5a83c94-0a09-517c-a350-aeb97df5e2ad",
+   "fecha": "2027-04-04",
+   "titulo": "Tokio · Asakusa y Ueno"
+  },
+  {
+   "id": "7afc4aa6-7a0e-5650-bc73-3e8aeb67f444",
+   "viaje_id": "a5a83c94-0a09-517c-a350-aeb97df5e2ad",
+   "fecha": "2027-04-05",
+   "titulo": "Tokio · Shibuya y Harajuku"
+  },
+  {
+   "id": "f45e1fee-08df-52af-ae9c-f3bb6122d95c",
+   "viaje_id": "a5a83c94-0a09-517c-a350-aeb97df5e2ad",
+   "fecha": "2027-04-06",
+   "titulo": "Tokio · Arte digital y bahía"
+  },
+  {
+   "id": "570ece74-7f56-5ef6-83a3-352637c24ab4",
+   "viaje_id": "a5a83c94-0a09-517c-a350-aeb97df5e2ad",
+   "fecha": "2027-04-07",
+   "titulo": "Tokio · Excursión a Hakone"
+  },
+  {
+   "id": "bc280bca-a5ba-5010-b4fd-945aa060b8b7",
+   "viaje_id": "a5a83c94-0a09-517c-a350-aeb97df5e2ad",
+   "fecha": "2027-04-08",
+   "titulo": "Osaka · Llegada en tren bala"
+  },
+  {
+   "id": "9afe9cd9-ff7d-560e-8817-40ab291b8b43",
+   "viaje_id": "a5a83c94-0a09-517c-a350-aeb97df5e2ad",
+   "fecha": "2027-04-09",
+   "titulo": "Osaka · Parque temático"
+  },
+  {
+   "id": "0c4143da-148a-5d7b-bc8c-7bb74f9e94fb",
+   "viaje_id": "a5a83c94-0a09-517c-a350-aeb97df5e2ad",
+   "fecha": "2027-04-10",
+   "titulo": "Osaka · Nara"
+  },
+  {
+   "id": "aedaab66-f8b4-52c6-a3b7-ff24b94025aa",
+   "viaje_id": "a5a83c94-0a09-517c-a350-aeb97df5e2ad",
+   "fecha": "2027-04-11",
+   "titulo": "Osaka · Día tranquilo"
+  },
+  {
+   "id": "72e2531b-5314-5ff5-8e06-819ef4f7e8e3",
+   "viaje_id": "a5a83c94-0a09-517c-a350-aeb97df5e2ad",
+   "fecha": "2027-04-12",
+   "titulo": "Kioto · Noche en ryokan"
+  },
+  {
+   "id": "8edcc2c8-b662-55ea-a267-793b9cb3cd65",
+   "viaje_id": "a5a83c94-0a09-517c-a350-aeb97df5e2ad",
+   "fecha": "2027-04-13",
+   "titulo": "Kioto · Higashiyama y Gion"
+  },
+  {
+   "id": "d4d2bcae-752a-5ae9-a8ea-16de5f4bbee6",
+   "viaje_id": "a5a83c94-0a09-517c-a350-aeb97df5e2ad",
+   "fecha": "2027-04-14",
+   "titulo": "Kioto · Fushimi Inari y Arashiyama"
+  },
+  {
+   "id": "49da793e-e18c-57bc-9d78-ac11bddf9b52",
+   "viaje_id": "a5a83c94-0a09-517c-a350-aeb97df5e2ad",
+   "fecha": "2027-04-15",
+   "titulo": "Kioto · Cocina y mercado"
+  },
+  {
+   "id": "9c64ef49-71e1-53cb-b62b-d3bbe93aff8f",
+   "viaje_id": "a5a83c94-0a09-517c-a350-aeb97df5e2ad",
+   "fecha": "2027-04-16",
+   "titulo": "Regreso a casa"
+  }
+ ],
+ "actividades": [
+  {
+   "id": "4eeffdc7-2f9c-5268-a46b-49447e992d0c",
+   "dia_id": "33ab0a47-0136-5bf7-b359-29d4c3223f63",
+   "hora": "14:00",
+   "titulo": "Llegada al aeropuerto",
+   "lugar": "Haneda o Narita",
+   "nota": "Compra una tarjeta IC (Suica o Pasmo) o una eSIM.",
+   "enlace": "https://www.klook.com/search/result/?query=Tokyo%20airport%20transfer",
+   "tipo": "transporte",
+   "nivel": "",
+   "foto": ""
+  },
+  {
+   "id": "07547f18-33af-5e94-82c6-f295d5db7036",
+   "dia_id": "33ab0a47-0136-5bf7-b359-29d4c3223f63",
+   "hora": "17:00",
+   "titulo": "Check-in en hotel de gama media",
+   "lugar": "Shinjuku, Tokio",
+   "nota": "Hotel por elegir. Reserva demo, no real.",
+   "enlace": "",
+   "tipo": "hotel",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "79c1145b-d2be-5fa0-830a-945cad4d2eca",
+   "dia_id": "33ab0a47-0136-5bf7-b359-29d4c3223f63",
+   "hora": "19:30",
+   "titulo": "Yakitori en Omoide Yokocho",
+   "lugar": "Shinjuku, Tokio",
+   "nota": "Callejón de pequeños locales con brochetas.",
+   "enlace": "",
+   "tipo": "restaurante",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "ef86097f-bc02-5371-bff0-32225cd697e0",
+   "dia_id": "af0aa362-c96d-5f44-804e-e182af6b038e",
+   "hora": "09:00",
+   "titulo": "Recorrido a pie por Asakusa y Senso-ji",
+   "lugar": "Asakusa, Tokio",
+   "nota": "Busca opciones de tour guiado.",
+   "enlace": "https://www.getyourguide.com/s/?q=Asakusa+walking+tour",
+   "tipo": "tour",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "82db63c3-51b4-5e4f-be78-1014a75bfc3d",
+   "dia_id": "af0aa362-c96d-5f44-804e-e182af6b038e",
+   "hora": "12:30",
+   "titulo": "Almuerzo de tempura o soba",
+   "lugar": "Asakusa, Tokio",
+   "nota": "",
+   "enlace": "",
+   "tipo": "restaurante",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "3eb6b7ae-b7e3-5873-bf43-df0d4ec5cf50",
+   "dia_id": "af0aa362-c96d-5f44-804e-e182af6b038e",
+   "hora": "15:00",
+   "titulo": "Parque de Ueno y museos",
+   "lugar": "Ueno, Tokio",
+   "nota": "Paseo libre.",
+   "enlace": "",
+   "tipo": "otro",
+   "nivel": "$",
+   "foto": ""
+  },
+  {
+   "id": "289872e6-2193-51c2-a899-3ac9ca23c2e5",
+   "dia_id": "af0aa362-c96d-5f44-804e-e182af6b038e",
+   "hora": "19:00",
+   "titulo": "Izakaya en Ameyoko",
+   "lugar": "Ueno, Tokio",
+   "nota": "",
+   "enlace": "",
+   "tipo": "restaurante",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "e9cb48b6-8224-53cd-9f3f-c2157c5b4615",
+   "dia_id": "7afc4aa6-7a0e-5650-bc73-3e8aeb67f444",
+   "hora": "10:00",
+   "titulo": "Santuario Meiji",
+   "lugar": "Harajuku, Tokio",
+   "nota": "",
+   "enlace": "",
+   "tipo": "otro",
+   "nivel": "$",
+   "foto": ""
+  },
+  {
+   "id": "5b85dc4a-4cfa-533c-9b94-832b3c563759",
+   "dia_id": "7afc4aa6-7a0e-5650-bc73-3e8aeb67f444",
+   "hora": "12:30",
+   "titulo": "Ramen en Shibuya",
+   "lugar": "Shibuya, Tokio",
+   "nota": "",
+   "enlace": "",
+   "tipo": "restaurante",
+   "nivel": "$",
+   "foto": ""
+  },
+  {
+   "id": "de831c00-05ac-5d80-be25-9c95376ddffc",
+   "dia_id": "7afc4aa6-7a0e-5650-bc73-3e8aeb67f444",
+   "hora": "16:00",
+   "titulo": "Mirador Shibuya Sky al atardecer",
+   "lugar": "Shibuya, Tokio",
+   "nota": "Compra la entrada con anticipación.",
+   "enlace": "https://www.klook.com/search/result/?query=Shibuya%20Sky%20ticket",
+   "tipo": "tour",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "13629799-eb30-5fd8-a393-797ae72defc1",
+   "dia_id": "7afc4aa6-7a0e-5650-bc73-3e8aeb67f444",
+   "hora": "19:30",
+   "titulo": "Cena de sushi",
+   "lugar": "Shibuya, Tokio",
+   "nota": "",
+   "enlace": "",
+   "tipo": "restaurante",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "1ab0df76-c2c5-541b-b471-497754d8cd7d",
+   "dia_id": "f45e1fee-08df-52af-ae9c-f3bb6122d95c",
+   "hora": "10:00",
+   "titulo": "Museo de arte digital teamLab",
+   "lugar": "Tokio",
+   "nota": "Elige el museo y el horario al comprar.",
+   "enlace": "https://www.klook.com/search/result/?query=teamLab%20Tokyo",
+   "tipo": "tour",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "4eb95f30-f59d-5bf0-8ba3-dd8301d4f693",
+   "dia_id": "f45e1fee-08df-52af-ae9c-f3bb6122d95c",
+   "hora": "13:30",
+   "titulo": "Almuerzo de pescado fresco",
+   "lugar": "Toyosu, Tokio",
+   "nota": "",
+   "enlace": "",
+   "tipo": "restaurante",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "bc53c99c-e4b0-5b11-a760-e3d735516760",
+   "dia_id": "f45e1fee-08df-52af-ae9c-f3bb6122d95c",
+   "hora": "19:00",
+   "titulo": "Cena de monjayaki",
+   "lugar": "Tsukishima, Tokio",
+   "nota": "",
+   "enlace": "",
+   "tipo": "restaurante",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "9ab12235-163a-5172-ae41-0813678eddc5",
+   "dia_id": "570ece74-7f56-5ef6-83a3-352637c24ab4",
+   "hora": "08:00",
+   "titulo": "Excursión de un día a Hakone",
+   "lugar": "Hakone",
+   "nota": "Lago Ashi, teleférico y vistas del monte Fuji si hay buen clima.",
+   "enlace": "https://www.getyourguide.com/s/?q=Hakone+day+trip+from+Tokyo",
+   "tipo": "tour",
+   "nivel": "$$$",
+   "foto": ""
+  },
+  {
+   "id": "94bb8da5-ca3b-57b7-bf24-c5a7f38992b3",
+   "dia_id": "570ece74-7f56-5ef6-83a3-352637c24ab4",
+   "hora": "17:30",
+   "titulo": "Baño en onsen (opcional)",
+   "lugar": "Hakone",
+   "nota": "Pregunta si el onsen acepta tatuajes.",
+   "enlace": "",
+   "tipo": "otro",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "49bb5d02-fe7d-5ff2-82df-8a5dccb46b26",
+   "dia_id": "570ece74-7f56-5ef6-83a3-352637c24ab4",
+   "hora": "20:00",
+   "titulo": "Cena de regreso en Tokio",
+   "lugar": "Tokio",
+   "nota": "",
+   "enlace": "",
+   "tipo": "restaurante",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "67904f77-03aa-5f18-900a-7ad1e7008d04",
+   "dia_id": "bc280bca-a5ba-5010-b4fd-945aa060b8b7",
+   "hora": "09:00",
+   "titulo": "Shinkansen de Tokio a Osaka",
+   "lugar": "Estación de Tokio",
+   "nota": "Unas 2 horas y media. Reserva asiento.",
+   "enlace": "https://www.klook.com/search/result/?query=Shinkansen%20Tokyo%20Osaka",
+   "tipo": "transporte",
+   "nivel": "$$$",
+   "foto": ""
+  },
+  {
+   "id": "3dd67289-f2ea-5cb7-8021-0661992cd5b1",
+   "dia_id": "bc280bca-a5ba-5010-b4fd-945aa060b8b7",
+   "hora": "13:00",
+   "titulo": "Check-in en hotel de gama media",
+   "lugar": "Namba, Osaka",
+   "nota": "Hotel por elegir. Reserva demo, no real.",
+   "enlace": "",
+   "tipo": "hotel",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "c381a808-2eb4-5df4-b04e-a077b539b3a6",
+   "dia_id": "bc280bca-a5ba-5010-b4fd-945aa060b8b7",
+   "hora": "15:00",
+   "titulo": "Castillo de Osaka",
+   "lugar": "Osaka",
+   "nota": "",
+   "enlace": "",
+   "tipo": "otro",
+   "nivel": "$",
+   "foto": ""
+  },
+  {
+   "id": "7de02697-7f50-548c-9d45-75e2c15af26b",
+   "dia_id": "bc280bca-a5ba-5010-b4fd-945aa060b8b7",
+   "hora": "19:00",
+   "titulo": "Comida callejera en Dotonbori",
+   "lugar": "Dotonbori, Osaka",
+   "nota": "Takoyaki y okonomiyaki.",
+   "enlace": "",
+   "tipo": "restaurante",
+   "nivel": "$",
+   "foto": ""
+  },
+  {
+   "id": "d080461b-eba9-5c7c-ae0b-b59670dc4b6f",
+   "dia_id": "9afe9cd9-ff7d-560e-8817-40ab291b8b43",
+   "hora": "09:00",
+   "titulo": "Entrada a Universal Studios Japan",
+   "lugar": "Osaka",
+   "nota": "Compra con fecha y hora.",
+   "enlace": "https://www.klook.com/search/result/?query=Universal%20Studios%20Japan%20ticket",
+   "tipo": "tour",
+   "nivel": "$$$",
+   "foto": ""
+  },
+  {
+   "id": "d85d4d23-2cd1-5ec1-b346-513e9becd0cc",
+   "dia_id": "9afe9cd9-ff7d-560e-8817-40ab291b8b43",
+   "hora": "20:00",
+   "titulo": "Cena en Namba",
+   "lugar": "Namba, Osaka",
+   "nota": "",
+   "enlace": "",
+   "tipo": "restaurante",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "1388c4a9-ba84-585a-b36e-751df9dab468",
+   "dia_id": "0c4143da-148a-5d7b-bc8c-7bb74f9e94fb",
+   "hora": "09:30",
+   "titulo": "Excursión de un día a Nara",
+   "lugar": "Nara",
+   "nota": "Templo Todai-ji y ciervos del parque.",
+   "enlace": "https://www.getyourguide.com/s/?q=Nara+day+trip+from+Osaka",
+   "tipo": "tour",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "a38099cc-8955-5516-b805-06d799e93df4",
+   "dia_id": "0c4143da-148a-5d7b-bc8c-7bb74f9e94fb",
+   "hora": "19:00",
+   "titulo": "Kushikatsu en Shinsekai",
+   "lugar": "Shinsekai, Osaka",
+   "nota": "",
+   "enlace": "",
+   "tipo": "restaurante",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "74a5cdfb-e09e-5514-920c-91f22a078c46",
+   "dia_id": "aedaab66-f8b4-52c6-a3b7-ff24b94025aa",
+   "hora": "10:00",
+   "titulo": "Acuario Kaiyukan",
+   "lugar": "Osaka",
+   "nota": "",
+   "enlace": "https://www.klook.com/search/result/?query=Osaka%20Aquarium%20Kaiyukan",
+   "tipo": "otro",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "424c9693-92fb-5447-9e69-ca4797258f11",
+   "dia_id": "aedaab66-f8b4-52c6-a3b7-ff24b94025aa",
+   "hora": "13:00",
+   "titulo": "Okonomiyaki",
+   "lugar": "Umeda, Osaka",
+   "nota": "",
+   "enlace": "",
+   "tipo": "restaurante",
+   "nivel": "$",
+   "foto": ""
+  },
+  {
+   "id": "433ea9cd-ed38-5c6e-bff1-d1f2343e7678",
+   "dia_id": "aedaab66-f8b4-52c6-a3b7-ff24b94025aa",
+   "hora": "17:00",
+   "titulo": "Tren a Kioto",
+   "lugar": "Estación de Osaka",
+   "nota": "Unos 30 minutos.",
+   "enlace": "",
+   "tipo": "transporte",
+   "nivel": "$",
+   "foto": ""
+  },
+  {
+   "id": "c5f94234-dfa4-567c-834d-24dc1f7417ae",
+   "dia_id": "72e2531b-5314-5ff5-8e06-819ef4f7e8e3",
+   "hora": "15:00",
+   "titulo": "Check-in en ryokan tradicional con onsen",
+   "lugar": "Gion, Kioto",
+   "nota": "Ryokan por elegir: futón, tatami y baño termal. Reserva demo, no real.",
+   "enlace": "",
+   "tipo": "ryokan",
+   "nivel": "$$$",
+   "foto": ""
+  },
+  {
+   "id": "96d67ce2-4ad1-5748-bcf2-cf0e3da20ca4",
+   "dia_id": "72e2531b-5314-5ff5-8e06-819ef4f7e8e3",
+   "hora": "19:00",
+   "titulo": "Cena kaiseki en el ryokan",
+   "lugar": "Gion, Kioto",
+   "nota": "Menú de temporada.",
+   "enlace": "",
+   "tipo": "restaurante",
+   "nivel": "$$$",
+   "foto": ""
+  },
+  {
+   "id": "b8c18906-ef18-56f6-b617-06d06323fa1b",
+   "dia_id": "8edcc2c8-b662-55ea-a267-793b9cb3cd65",
+   "hora": "08:00",
+   "titulo": "Templo Kiyomizu-dera",
+   "lugar": "Higashiyama, Kioto",
+   "nota": "Llega temprano para evitar la multitud.",
+   "enlace": "",
+   "tipo": "otro",
+   "nivel": "$",
+   "foto": ""
+  },
+  {
+   "id": "d610be15-cb11-5ba4-9204-4decd19acd6b",
+   "dia_id": "8edcc2c8-b662-55ea-a267-793b9cb3cd65",
+   "hora": "12:30",
+   "titulo": "Almuerzo de yudofu",
+   "lugar": "Higashiyama, Kioto",
+   "nota": "",
+   "enlace": "",
+   "tipo": "restaurante",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "a83a5ae4-ed46-55fa-bfaa-41103a22e753",
+   "dia_id": "8edcc2c8-b662-55ea-a267-793b9cb3cd65",
+   "hora": "15:00",
+   "titulo": "Ceremonia del té",
+   "lugar": "Gion, Kioto",
+   "nota": "",
+   "enlace": "https://www.klook.com/search/result/?query=Kyoto%20tea%20ceremony",
+   "tipo": "tour",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "a6f44db6-c1b7-5832-a254-d4d09a76604a",
+   "dia_id": "8edcc2c8-b662-55ea-a267-793b9cb3cd65",
+   "hora": "17:30",
+   "titulo": "Paseo por Gion al anochecer",
+   "lugar": "Gion, Kioto",
+   "nota": "",
+   "enlace": "https://www.getyourguide.com/s/?q=Gion+walking+tour+Kyoto",
+   "tipo": "tour",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "505cca60-0535-5efe-a317-1965ce7a8afd",
+   "dia_id": "d4d2bcae-752a-5ae9-a8ea-16de5f4bbee6",
+   "hora": "07:30",
+   "titulo": "Santuario Fushimi Inari",
+   "lugar": "Fushimi, Kioto",
+   "nota": "Miles de torii rojos.",
+   "enlace": "",
+   "tipo": "otro",
+   "nivel": "$",
+   "foto": ""
+  },
+  {
+   "id": "930ebf06-407a-5884-a24d-9293a4b90218",
+   "dia_id": "d4d2bcae-752a-5ae9-a8ea-16de5f4bbee6",
+   "hora": "13:00",
+   "titulo": "Bosque de bambú de Arashiyama",
+   "lugar": "Arashiyama, Kioto",
+   "nota": "",
+   "enlace": "",
+   "tipo": "otro",
+   "nivel": "$",
+   "foto": ""
+  },
+  {
+   "id": "127716a3-6ad3-5577-9bef-1ecccc37a92b",
+   "dia_id": "d4d2bcae-752a-5ae9-a8ea-16de5f4bbee6",
+   "hora": "19:00",
+   "titulo": "Cena en Pontocho",
+   "lugar": "Pontocho, Kioto",
+   "nota": "",
+   "enlace": "",
+   "tipo": "restaurante",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "c0a8a69f-cffd-5f2a-854d-2b9d00e1a85a",
+   "dia_id": "49da793e-e18c-57bc-9d78-ac11bddf9b52",
+   "hora": "09:00",
+   "titulo": "Pabellón Dorado (Kinkaku-ji)",
+   "lugar": "Kioto",
+   "nota": "",
+   "enlace": "",
+   "tipo": "otro",
+   "nivel": "$",
+   "foto": ""
+  },
+  {
+   "id": "212a2736-1982-5718-95f2-e51980994bef",
+   "dia_id": "49da793e-e18c-57bc-9d78-ac11bddf9b52",
+   "hora": "11:30",
+   "titulo": "Clase de cocina japonesa",
+   "lugar": "Kioto",
+   "nota": "Incluye visita al mercado.",
+   "enlace": "https://www.getyourguide.com/s/?q=Kyoto+cooking+class",
+   "tipo": "tour",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "0c6a4d97-227c-584e-a4b5-a7c09f9b98a5",
+   "dia_id": "49da793e-e18c-57bc-9d78-ac11bddf9b52",
+   "hora": "16:00",
+   "titulo": "Mercado Nishiki y compras",
+   "lugar": "Centro de Kioto",
+   "nota": "",
+   "enlace": "",
+   "tipo": "otro",
+   "nivel": "$",
+   "foto": ""
+  },
+  {
+   "id": "f6b4ce27-9717-50b4-be84-38ffe333803c",
+   "dia_id": "9c64ef49-71e1-53cb-b62b-d3bbe93aff8f",
+   "hora": "09:30",
+   "titulo": "Tren al aeropuerto de Kansai",
+   "lugar": "Estación de Kioto",
+   "nota": "Tren Haruka, unos 75 minutos.",
+   "enlace": "https://www.klook.com/search/result/?query=Haruka%20Express%20Kyoto%20Kansai%20Airport",
+   "tipo": "transporte",
+   "nivel": "$$",
+   "foto": ""
+  },
+  {
+   "id": "c574c3d5-48d4-5841-933e-d7cf8b5ce111",
+   "dia_id": "9c64ef49-71e1-53cb-b62b-d3bbe93aff8f",
+   "hora": "14:00",
+   "titulo": "Vuelo de regreso",
+   "lugar": "Aeropuerto de Kansai",
+   "nota": "Vuelo demo, sin reserva real.",
+   "enlace": "",
+   "tipo": "transporte",
+   "nivel": "$$$",
+   "foto": ""
+  }
+ ]
+}
